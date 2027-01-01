@@ -1,0 +1,17 @@
+source: local
+target: sqlite://examples/output/shop.sqlite
+
+defaults:
+  mode: incremental
+  primary_key: id
+  update_key: updated_at
+  object: '{stream_file_name}'
+  columns:
+    amount: decimal
+    updated_at: timestamp
+  transforms:
+    customer: [trim_space]
+
+streams:
+  examples/orders.csv:
+    tags: [shop]

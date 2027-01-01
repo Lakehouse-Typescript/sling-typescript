@@ -1,0 +1,112 @@
+{
+  "name": "sling-typescript",
+  "version": "0.1.0",
+  "description": "Move data between files, SQL databases and lakehouse tables with YAML or TypeScript.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/sling-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/sling-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/sling-typescript/issues"
+  },
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "sling",
+    "replication",
+    "data-integration",
+    "etl",
+    "iceberg",
+    "parquet",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "sling": "dist/cli.js",
+    "sling-ts": "dist/cli.js",
+    "sling-typescript": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples/*.yaml",
+    "examples/*.csv",
+    "examples/*.mjs",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "FLUSS.md",
+    "GUIDE.md",
+    "FEATURES.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test --test-timeout=60000 test/*.test.mjs",
+    "test:package": "node scripts/package.mjs",
+    "test:stress": "npm run build && node --max-old-space-size=48 scripts/stress.mjs",
+    "demo": "npm run build && node examples/demo.mjs",
+    "format": "prettier --write src test scripts examples *.md package.json tsconfig.json",
+    "format:check": "prettier --check src test scripts examples *.md package.json tsconfig.json",
+    "lint": "oxlint src test scripts examples --deny-warnings",
+    "check": "npm run format:check && npm run lint && npm test && npm run test:package",
+    "prepack": "npm run clean && npm run build",
+    "test:postgres": "npm run build && node scripts/postgres.mjs",
+    "test:fluss": "npm run build && tsc -p test/integration/tsconfig.fluss.json && node --test test/integration/fluss.test.mjs",
+    "test:ecosystem": "npm run build && node --test test/integration/ducklake.test.mjs test/integration/ecosystem.test.mjs test/integration/opendal.test.mjs test/integration/fluss.test.mjs test/integration/object-store.test.mjs",
+    "test:recovery": "npm run build && node scripts/recovery.mjs",
+    "test:reference": "npm run build && node scripts/reference.mjs",
+    "test:cloud": "npm run build && node --test test/integration/cloud.test.mjs"
+  },
+  "dependencies": {
+    "csv-parse": ">=5.5",
+    "iceberg-typescript": ">=0.12",
+    "minimatch": ">=10",
+    "parquet-typescript": ">=0.3",
+    "pg": ">=8",
+    "pg-cursor": ">=2.10",
+    "yaml": ">=2.5"
+  },
+  "peerDependencies": {
+    "airbyte-typescript": ">=0.4",
+    "ducklake-typescript": ">=0.1",
+    "opendal-typescript": ">=0.1"
+  },
+  "peerDependenciesMeta": {
+    "ducklake-typescript": {
+      "optional": true
+    },
+    "airbyte-typescript": {
+      "optional": true
+    },
+    "opendal-typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": ">=22.18",
+    "@types/pg": ">=8",
+    "@types/pg-cursor": ">=2",
+    "oxlint": ">=1",
+    "prettier": ">=3",
+    "typescript": ">=5.9"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 108,
+    "proseWrap": "always"
+  }
+}
