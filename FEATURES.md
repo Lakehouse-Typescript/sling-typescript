@@ -1,6 +1,10 @@
 # Connectors and recovery
 
-[Quick start](README.md) · [Operating guide](GUIDE.md) · [Fluss snapshots and logs](FLUSS.md)
+[Project overview](README.md) · [Quick start](README.md#try-it-locally) · [CLI](README.md#run-the-local-cli) · [Guide](GUIDE.md)
+
+[Transfer matrix](#transfer-matrix) · [Recovery](#recovery) · [Reference comparison](#reference-comparison) · [Extended checks](#extended-checks)
+
+[Fluss snapshots and logs](FLUSS.md)
 
 ## Transfer matrix
 

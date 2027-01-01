@@ -49,7 +49,7 @@ Move data between files, SQL databases and lakehouse tables.
                          Set NODE_REDIRECT_WARNINGS=warnings.log to keep
                          Node runtime warnings in a separate file
   -h, --help             Show this help
-  -v, --version          Print the version
+  -v, --version          Print the installed version
 
 Examples
   ${bin} run --src-stream orders.csv --tgt-object orders.parquet

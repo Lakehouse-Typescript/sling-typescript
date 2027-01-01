@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { mkdtemp, rm, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';

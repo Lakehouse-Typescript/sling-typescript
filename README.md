@@ -4,7 +4,7 @@ Move data between files, object storage, SQL databases and lakehouse tables from
 process. Use the same replication settings for a one-off copy, a scheduled incremental load and a historical
 backfill.
 
-Node.js 22.18+ · ESM · [Quick start](#try-it-locally) · [Install from source](#install-from-source) ·
+Node.js 22.18+ · ESM · [Quick start](#try-it-locally) · [Install from source](#install-from-source) · [CLI](#run-the-local-cli) ·
 [Guide](GUIDE.md) · [Object storage](GUIDE.md#object-storage) · [Connector and recovery matrix](FEATURES.md)
 · [Example replication](examples/orders.yaml)
 
@@ -33,6 +33,17 @@ The first load into an empty database writes two rows. The next run sees the com
 zero rows. The final command prints CSV to standard output.
 
 ## Install from source
+
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `sling`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
 
 From the repository root, build the package and try it in a temporary project.
 

@@ -1,6 +1,8 @@
 # Operating guide
 
-[Quick start](README.md) · [Connector and recovery matrix](FEATURES.md)
+[Project overview](README.md) · [Quick start](README.md#try-it-locally) · [CLI](README.md#run-the-local-cli) · [Features](FEATURES.md)
+
+[Connections](#connections) · [Replication files](#replication-files) · [Choosing a load mode](#choosing-a-load-mode) · [Transformations and schema](#transformations-and-schema) · [Files and pipes](#files-and-pipes) · [Object storage](#object-storage) · [SQL](#sql) · [APIs and embedded connectors](#apis-and-embedded-connectors)
 
 ## Connections
 

@@ -1,5 +1,7 @@
 # Read Fluss tables with Sling
 
+[Project overview](README.md) · [Quick start](README.md#try-it-locally) · [CLI](README.md#run-the-local-cli) · [Features](FEATURES.md) · [Guide](GUIDE.md)
+
 Pass an embedded Fluss table or an HTTP table handle to `fluss`. Your application manages the connection,
 and Sling uses the registered name for stream selection and wildcard discovery.
 
