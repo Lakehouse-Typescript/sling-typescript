@@ -1,4 +1,4 @@
-# Sling TypeScript
+# Sling TypeScript - Replicate data across files, databases and lakehouses
 
 Move data between files, object storage, SQL databases and lakehouse tables from a terminal or a Node.js
 process. Use the same replication settings for a one-off copy, a scheduled incremental load and a historical
