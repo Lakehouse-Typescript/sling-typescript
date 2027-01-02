@@ -182,7 +182,7 @@ async function crash(dir, kind) {
 
 async function replay(dir) {
   const { createPlan, runReplay, checkLatest, checkHistory } =
-    await import('../../lakereplay-typescript/dist/index.js');
+    await import('../../lakeflow-typescript/dist/replay/index.js');
   const events = Array.from({ length: 12 }, (_, i) => ({
     tenant: i % 2,
     id: i % 3,
@@ -240,7 +240,7 @@ async function replay(dir) {
   assert.equal(report.duplicates, events.length);
   assert.equal(report.restarts, events.length);
   console.log(
-    'Lakereplay verified',
+    'LakeFlow replay verified',
     report.writes,
     'deliveries,',
     report.lostAcks,

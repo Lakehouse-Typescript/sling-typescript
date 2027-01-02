@@ -9,7 +9,7 @@ import {
   inspectTransfer,
   debeziumChanges,
 } from '../../../transferia-typescript/dist/index.js';
-import { SqliteStore } from '../../../lakecheckpoints-typescript/dist/sqlite.js';
+import { SqliteStore } from '../../../lakeflow-typescript/dist/checkpoints/sqlite.js';
 import { pipeline } from '../../../seatunnel-typescript/dist/index.js';
 
 async function sandbox(t) {

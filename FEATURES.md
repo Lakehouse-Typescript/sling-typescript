@@ -78,10 +78,10 @@ DuckLake, OpenDAL and Airbyte peers after `npm ci` with
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
 | `npm run check`          | Formatting, lint, compilation, local tests and a packed consumer install                                             |
 | `npm run test:postgres`  | Temporary PostgreSQL cluster on a private Unix socket, with binaries selected by `pg_config` or `PG_BINDIR`          |
-| `npm run test:ecosystem` | DuckLake, Iceberg, Parquet, OpenDAL, local S3, Fluss, Airbyte, SeaTunnel, Transferia and Lakecheckpoints             |
+| `npm run test:ecosystem` | DuckLake, Iceberg, Parquet, OpenDAL, local S3, Fluss, Airbyte, SeaTunnel, Transferia and LakeFlow             |
 | `npm run test:cloud`     | Azure Blob and Google Cloud Storage with `azurite-blob` and `fake-gcs-server` on PATH                                |
 | `npm run test:fluss`     | Compile-time handle compatibility plus real embedded and HTTP reads                                                  |
-| `npm run test:recovery`  | Process termination during and after publication, writer exclusion and seeded Lakereplay workloads                   |
+| `npm run test:recovery`  | Process termination during and after publication, writer exclusion and seeded LakeFlow replay workloads                   |
 | `npm run test:stress`    | 200,000 keyed rows through gzip CSV, SQLite, incremental replay and gzip JSON Lines with a 48 MiB V8 old-space limit |
 
 The stress count is configurable through `SLING_STRESS_ROWS`. V8 old space covers part of total process
